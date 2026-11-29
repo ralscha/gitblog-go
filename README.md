@@ -45,7 +45,7 @@ smtp.tlsPolicy=none
 smtp.sender=me@example.com
 
 github.url=git@github.com:owner/posts.git
-github.webhookSecret=secret
+github.webhookSecret=
 github.privateKey=/path/to/private/key
 
 blog.secret=secret
@@ -63,7 +63,7 @@ meilisearch.key=MASTER_KEY
 
 `github.privateKey` is used for SSH URLs. Public HTTPS and local repository URLs do not need an SSH key. The posts directory may be absent or empty for the first clone; an existing nonempty directory must be a Git checkout. For SSH, the service account also needs a trusted host entry in its `known_hosts` file.
 
-Set `github.webhookSecret` to the same nonempty secret configured in GitHub. The callback returns HTTP 503 when this setting is empty.
+Set `GOLB_GITHUB_WEBHOOKSECRET` or `github.webhookSecret` to the shared secret configured for this deployment in GitHub. The callback returns HTTP 503 when this setting is empty.
 
 `smtp.tlsPolicy` defaults to `mandatory` (STARTTLS required). Use `none` for the local Inbucket service; `opportunistic` is also supported for servers where TLS is optional. The checked-in development configuration uses `none`; configure the appropriate policy for your production SMTP server.
 
